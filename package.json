@@ -1,6 +1,6 @@
 {
   "name": "dsh-art-resource-search",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search and preview 3D models, PBR materials and reference imagery from Poly Haven, ambientCG, Sketchfab CC0 and NASA.",
   "icon": "./icon.svg",
   "meta": {

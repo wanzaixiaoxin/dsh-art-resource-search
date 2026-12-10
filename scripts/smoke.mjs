@@ -24,11 +24,17 @@ function assert(cond, message) {
 
 // ---------- browser half ----------
 const clientCode = fs.readFileSync(new URL('lib/client.js', root), 'utf8')
+// Expose the fetchers to this test only; the shipped file stays untouched.
+const patchedCode = clientCode.replace(
+	'exports.apply=apply',
+	'exports.apply=apply;exports.__debug={fetch3DTextures:fetch3DTextures,fetchMet:fetchMet,fetchGameIcons:fetchGameIcons,loadSources:loadSources,defaultSources:defaultSources,SOURCES_KEY:SOURCES_KEY}',
+)
 let captured = null
 const store = new Map()
 let styleAppended = 0
 const sandbox = {
 	console,
+	fetch: (...args) => fetch(...args),
 	document: {
 		createElement: () => ({ textContent: '' }),
 		head: { appendChild: () => { styleAppended += 1 } },
@@ -43,7 +49,7 @@ const sandbox = {
 	},
 }
 vm.createContext(sandbox)
-vm.runInContext(clientCode, sandbox, { filename: 'lib/client.js' })
+vm.runInContext(patchedCode, sandbox, { filename: 'lib/client.js' })
 
 await check('client bundle registers a module', () => {
 	assert(captured !== null, 'window.__ModuleLoader__.load was never called')
@@ -111,11 +117,79 @@ await check('client locale keys stay in sync (zh/en)', () => {
 	return `${zhKeys.length} keys`
 })
 
-await check('default sources cover the advertised sites', () => {
-	const ids = slotRegistrations.map((s) => s.id)
-	assert(ids.length > 0, 'no slot id')
-	const src = JSON.parse(JSON.stringify(store))
-	return `${Object.keys(src).length} stored source sets, slot ids: ${ids.join(',')}`
+await check('client wires every shipped source engine', () => {
+	const src = clientCode
+	for (const id of ['polyhaven', 'ambientcg', 'sketchfab', 'nasa', '3dtextures', 'met', 'gameicons']) {
+		assert(src.includes(`engine: '${id}'`), `missing default source: ${id}`)
+	}
+	for (const engine of ['fetchPolyHaven', 'fetchAmbientCG', 'fetchSketchfab', 'fetchNASA', 'fetch3DTextures', 'fetchMet', 'fetchGameIcons']) {
+		assert(src.includes(`function ${engine}`), `missing implementation: ${engine}`)
+		assert(src.includes(`await ${engine}(`), `engine never dispatched: ${engine}`)
+	}
+	assert(src.includes('migrateSources'), 'persisted source lists would miss the new sources')
+	return `${clientExports.__debug.defaultSources().length} default sources, 7 engines`
+})
+
+await check('existing installs receive the new default sources', () => {
+	const dbg = clientExports.__debug
+	// Simulate a profile that persisted an older source list before the upgrade.
+	store.clear()
+	store.set(dbg.SOURCES_KEY, JSON.stringify([
+		{ id: 'polyhaven', name: 'Poly Haven', enabled: true, engine: 'polyhaven', url: 'https://api.polyhaven.com/assets?t=models', note: '' },
+		{ id: 'custom-1', name: 'My source', enabled: false, engine: 'generic', url: 'https://example.com/{q}', note: '' },
+	]))
+	const list = dbg.loadSources()
+	const ids = list.map((s) => s.id)
+	const expected = 2 + dbg.defaultSources().filter((d) => d.id !== 'polyhaven').length
+	assert(ids.includes('custom-1'), 'user source was dropped')
+	assert(ids.includes('3dtextures') && ids.includes('met') && ids.includes('gameicons'), `new sources missing: ${ids.join(',')}`)
+	assert(new Set(ids).size === ids.length, `duplicate ids: ${ids.join(',')}`)
+	assert(list.length === expected, `unexpected source count: ${list.length}, expected ${expected}`)
+	// Second load must not add anything again.
+	assert(dbg.loadSources().length === expected, 'migration is not idempotent')
+	return `${list.length} sources after migration`
+})
+
+await check('engine 3dtextures maps real CC0 textures', async () => {
+	const rows = await clientExports.__debug.fetch3DTextures(
+		{ url: 'https://3dtextures.me/wp-json/wp/v2/posts?search={q}&per_page=5&_fields=id,title,link,jetpack_featured_media_url' },
+		['wood'],
+	)
+	assert(rows.length > 0, 'engine returned nothing')
+	const row = rows[0]
+	assert(/^https:\/\/3dtextures\.me\//.test(row.link), `bad link: ${row.link}`)
+	assert(/^https:\/\/i0\.wp\.com\//.test(row.thumb), `bad thumb: ${row.thumb}`)
+	assert(row.license === 'CC0', `bad license: ${row.license}`)
+	assert(row.name && row.name !== 'undefined', `bad name: ${row.name}`)
+	return `${rows.length} rows, e.g. ${row.name}`
+})
+
+await check('engine met keeps only items that have an image', async () => {
+	const rows = await clientExports.__debug.fetchMet(
+		{ url: 'https://collectionapi.metmuseum.org/public/collection/v1.1/search?q={q}&limit=12&hasImages=true' },
+		['samurai'],
+	)
+	assert(rows.length > 0, 'engine returned nothing')
+	for (const row of rows) {
+		assert(row.thumb.startsWith('https://images.metmuseum.org/'), `row without image: ${row.name}`)
+		assert(row.link.includes('metmuseum.org/art/collection/search/'), `bad link: ${row.link}`)
+		assert(typeof row.license === 'string' && row.license.length > 0, 'license missing')
+	}
+	return `${rows.length} rows, e.g. ${rows[0].name}`
+})
+
+await check('engine gameicons indexes 4k icons and matches keywords', async () => {
+	const rows = await clientExports.__debug.fetchGameIcons(
+		{ url: 'https://api.github.com/repos/game-icons/icons/git/trees/master?recursive=1' },
+		['sword'],
+	)
+	assert(rows.length > 0, 'engine returned nothing')
+	const row = rows[0]
+	assert(row.name.includes('sword'), `no keyword in name: ${row.name}`)
+	assert(row.thumb.startsWith('https://raw.githubusercontent.com/game-icons/icons/master/'), `bad thumb: ${row.thumb}`)
+	assert(/^https:\/\/game-icons\.net\/1x1\/[^/]+\/[^/]+\.html$/.test(row.link), `bad link: ${row.link}`)
+	assert(row.license.includes('CC-BY'), `bad license: ${row.license}`)
+	return `${rows.length} rows, e.g. ${row.name}`
 })
 
 // ---------- host half ----------
