@@ -23,7 +23,7 @@
     "npmPack": "7 files, 16.0 KB",
     "smokeTest": "14/14 source tree",
     "installedTarballSmokeTest": "14/14",
-    "catalogPr": "PR #22134 open, 1 file, CI check concluded success on the first run"
+    "catalogPr": "PR #22134 open, 1 file, 2 commits, mergeable_state=clean; CI check success on the updated head ef4bd839"
   },
   "npm": {
     "status": "skipped",
