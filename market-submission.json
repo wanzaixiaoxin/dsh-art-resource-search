@@ -1,25 +1,29 @@
 {
-  "status": "prepared-not-submitted",
+  "status": "repo-published-release-done-catalog-pr-pending",
   "community": "awesome-dsh-plugin",
   "owner": "wanzaixiaoxin",
   "repo": "dsh-art-resource-search",
+  "repoUrl": "https://github.com/wanzaixiaoxin/dsh-art-resource-search",
+  "release": "https://github.com/wanzaixiaoxin/dsh-art-resource-search/releases/tag/v0.1.0",
+  "install": "dsh plugin --profile <profile> add github:wanzaixiaoxin/dsh-art-resource-search",
   "requiredFile": "data/plugins/wanzaixiaoxin__dsh-art-resource-search.yml",
   "entryFile": "market-submission/wanzaixiaoxin__dsh-art-resource-search.yml",
   "checklist": "PUBLISHING.md",
   "category": "tools",
-  "localVerification": {
-    "npmPackDryRun": "pass (7 files)",
-    "smokeTest": "pass (10/10, source dir)",
-    "installedTarballSmokeTest": "pass (10/10, npm install <tgz>)"
+  "completed": {
+    "publicRepo": "created with dsh-plugin topic",
+    "initialCommit": "f8c5d959554428fd07bd730d4e9c5855964fe5ce",
+    "tagAndRelease": "v0.1.0 with tgz asset (13720 bytes, download verified)",
+    "npmPack": "7 files, 13.7 KB",
+    "smokeTest": "10/10 source tree",
+    "installedTarballSmokeTest": "10/10"
   },
-  "requirements": [
-    "Create public GitHub repo wanzaixiaoxin/dsh-art-resource-search and add the dsh-plugin topic",
-    "Publish dsh-art-resource-search@0.1.0 to registry.npmjs.org",
-    "Verify dist-tags.latest and tarball downloadability after publishing",
-    "Wait until the repo is at least 1 day old, then submit only the entry YAML file as a PR"
-  ],
+  "npm": {
+    "status": "skipped",
+    "reason": "author account requires 2FA (or a granular token with 2FA bypass) to publish; not needed for catalog listing",
+    "impact": "market card will not show download counts; install path is GitHub source with commit lock"
+  },
   "blockers": [
-    "GitHub repository does not exist yet; no GITHUB_TOKEN/GH_TOKEN and no gh CLI on this machine",
-    "npm CLI is not authenticated (npm whoami => ENEEDAUTH)"
+    "Catalog PR waits for the repository 24h age gate: 2026-12-11 09:10 +08:00"
   ]
 }

@@ -4,7 +4,13 @@
 
 ## 安装
 
-公开发布完成后，可当前版本尚未公开发布。发布后可在 DSH 插件市场搜索 **DSH Art Resource Search**，或从 npm 安装 `dsh-art-resource-search`。首次安装/升级后按宿主提示重启或刷新。
+从 GitHub 安装（推荐）：
+
+```sh
+dsh plugin --profile <profile> add github:wanzaixiaoxin/dsh-art-resource-search
+```
+
+也可在 Releases 页下载 `dsh-art-resource-search-0.1.0.tgz` 后本地安装。安装或升级后按宿主提示重启或刷新。本包尚未发布到 npm，原因见 [PUBLISHING.md](PUBLISHING.md)。
 
 ## 数据源与授权提示
 
@@ -30,7 +36,7 @@ node scripts/smoke.mjs      # 10 项冒烟测试，含真实 ambientCG 代理请
 npm pack --dry-run          # 预览发布文件（7 个）
 ```
 
-发布步骤见 [PUBLISHING.md](PUBLISHING.md)：需要你自己的公开 GitHub 仓库 `dsh-art-resource-search`、npm 登录，以及向 `awesome-dsh-plugin` 社区目录提交单文件 PR。已生成的条目文件在 `market-submission/wanzaixiaoxin__dsh-art-resource-search.yml`。
+分发走 GitHub（tag `v0.1.0` + Release 附件），社区目录条目不依赖 npm：`awesome-dsh-plugin` 的条目只记录仓库地址、分类与描述，dsh-m 用 `github:wanzaixiaoxin/dsh-art-resource-search` 按 tag 锁定 commit 安装。剩余步骤见 [PUBLISHING.md](PUBLISHING.md)。
 
 ## License
 
