@@ -1,0 +1,39 @@
+{
+  "name": "dsh-art-resource-search",
+  "version": "0.1.0",
+  "description": "Search and preview 3D models, PBR materials and reference imagery from Poly Haven, ambientCG, Sketchfab CC0 and NASA.",
+  "icon": "./icon.svg",
+  "meta": {
+    "title": "DSH 美术资源搜索",
+    "description": "在侧栏搜索并预览 3D 模型、PBR 材质与参考图片。"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["lib/index.js", "lib/client.js", "cordis.patch.yml", "README.md", "LICENSE", "icon.svg"],
+  "scripts": { "test": "node scripts/smoke.mjs" },
+  "publishConfig": { "registry": "https://registry.npmjs.org/", "access": "public" },
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "3d-assets", "textures", "polyhaven", "ambientcg", "sketchfab"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/wanzaixiaoxin/dsh-art-resource-search.git" },
+  "homepage": "https://github.com/wanzaixiaoxin/dsh-art-resource-search#readme",
+  "bugs": { "url": "https://github.com/wanzaixiaoxin/dsh-art-resource-search/issues" },
+  "engines": { "node": ">=22.19.0" },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.0.4",
+    "react": "^18.2.0 || ^19.0.0"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-locale", "@deepseek-ai/dsh-client-ui-sidebar", "@deepseek-ai/dsh-client-ui-layout"]
+    },
+    "engines": { "dsh": ">=0.2.0-rc.1" }
+  }
+}

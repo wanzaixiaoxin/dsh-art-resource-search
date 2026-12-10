@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-art-resource-search:art-resource-search
+      name: dsh-art-resource-search
+      config: {}

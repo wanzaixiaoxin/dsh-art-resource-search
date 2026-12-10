@@ -1,0 +1,25 @@
+{
+  "status": "prepared-not-submitted",
+  "community": "awesome-dsh-plugin",
+  "owner": "wanzaixiaoxin",
+  "repo": "dsh-art-resource-search",
+  "requiredFile": "data/plugins/wanzaixiaoxin__dsh-art-resource-search.yml",
+  "entryFile": "market-submission/wanzaixiaoxin__dsh-art-resource-search.yml",
+  "checklist": "PUBLISHING.md",
+  "category": "tools",
+  "localVerification": {
+    "npmPackDryRun": "pass (7 files)",
+    "smokeTest": "pass (10/10, source dir)",
+    "installedTarballSmokeTest": "pass (10/10, npm install <tgz>)"
+  },
+  "requirements": [
+    "Create public GitHub repo wanzaixiaoxin/dsh-art-resource-search and add the dsh-plugin topic",
+    "Publish dsh-art-resource-search@0.1.0 to registry.npmjs.org",
+    "Verify dist-tags.latest and tarball downloadability after publishing",
+    "Wait until the repo is at least 1 day old, then submit only the entry YAML file as a PR"
+  ],
+  "blockers": [
+    "GitHub repository does not exist yet; no GITHUB_TOKEN/GH_TOKEN and no gh CLI on this machine",
+    "npm CLI is not authenticated (npm whoami => ENEEDAUTH)"
+  ]
+}
