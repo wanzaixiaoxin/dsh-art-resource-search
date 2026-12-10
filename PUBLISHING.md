@@ -2,8 +2,9 @@
 
 - 作者：`wanzaixiaoxin`
 - 仓库：<https://github.com/wanzaixiaoxin/dsh-art-resource-search>
-- 版本：`v0.1.0`（tag 已推送，Release 已建，附件 `dsh-art-resource-search-0.1.0.tgz` 13720 字节）
+- 版本：`v0.1.1`（tag 已推送，Release 已建，附件 `dsh-art-resource-search-0.1.1.tgz` 16376 字节）
 - 社区条目：`market-submission/wanzaixiaoxin__dsh-art-resource-search.yml`
+- 提交 PR：<https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/22134>
 
 ## 已完成
 
@@ -11,10 +12,11 @@
 | --- | --- |
 | 公开 GitHub 仓库 + `dsh-plugin` topic | ✅ 已完成并核验 |
 | 首次提交推送 `main` | ✅ `f8c5d95` |
-| tag `v0.1.0` + Release + tgz 附件 | ✅ 已核验可下载 |
-| `npm pack` | ✅ 7 文件 / 13.7 KB |
-| `node scripts/smoke.mjs` | ✅ 10/10（含真实 ambientCG 请求） |
-| 安装副本复测（`npm install <tgz>`） | ✅ 10/10 |
+| tag `v0.1.0` / `v0.1.1` + Release + tgz 附件 | ✅ 均已核验可下载 |
+| `npm pack` | ✅ 7 文件 / 16.0 KB |
+| `node scripts/smoke.mjs` | ✅ 14/14（三个新引擎实跑 + Host 代理） |
+| 安装副本复测（`npm install <tgz>`） | ✅ 14/14 |
+| 社区目录 PR #22134 | ✅ 已开，首轮 CI `check` 结论 success |
 
 ## npm 不是必需的
 

@@ -1,29 +1,34 @@
 {
-  "status": "repo-published-release-done-catalog-pr-pending",
+  "status": "pr-open-ci-green",
   "community": "awesome-dsh-plugin",
+  "pullRequest": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/22134",
   "owner": "wanzaixiaoxin",
   "repo": "dsh-art-resource-search",
   "repoUrl": "https://github.com/wanzaixiaoxin/dsh-art-resource-search",
-  "release": "https://github.com/wanzaixiaoxin/dsh-art-resource-search/releases/tag/v0.1.0",
+  "release": "https://github.com/wanzaixiaoxin/dsh-art-resource-search/releases/tag/v0.1.1",
   "install": "dsh plugin --profile <profile> add github:wanzaixiaoxin/dsh-art-resource-search",
   "requiredFile": "data/plugins/wanzaixiaoxin__dsh-art-resource-search.yml",
   "entryFile": "market-submission/wanzaixiaoxin__dsh-art-resource-search.yml",
   "checklist": "PUBLISHING.md",
   "category": "tools",
+  "version": "0.1.1",
   "completed": {
     "publicRepo": "created with dsh-plugin topic",
     "initialCommit": "f8c5d959554428fd07bd730d4e9c5855964fe5ce",
-    "tagAndRelease": "v0.1.0 with tgz asset (13720 bytes, download verified)",
-    "npmPack": "7 files, 13.7 KB",
-    "smokeTest": "10/10 source tree",
-    "installedTarballSmokeTest": "10/10"
+    "releases": [
+      "v0.1.0 — initial (tgz 13720 B)",
+      "v0.1.1 — adds 3DTextures.me, Met Museum, Game-Icons.net (tgz 16376 B)"
+    ],
+    "sourcesV011": ["polyhaven", "polyhaven-tex", "ambientcg", "sketchfab", "nasa", "3dtextures", "met", "gameicons"],
+    "npmPack": "7 files, 16.0 KB",
+    "smokeTest": "14/14 source tree",
+    "installedTarballSmokeTest": "14/14",
+    "catalogPr": "PR #22134 open, 1 file, CI check concluded success on the first run"
   },
   "npm": {
     "status": "skipped",
     "reason": "author account requires 2FA (or a granular token with 2FA bypass) to publish; not needed for catalog listing",
     "impact": "market card will not show download counts; install path is GitHub source with commit lock"
   },
-  "blockers": [
-    "Catalog PR waits for the repository 24h age gate: 2026-12-11 09:10 +08:00"
-  ]
+  "blockers": []
 }
