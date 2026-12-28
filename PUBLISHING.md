@@ -6,6 +6,7 @@
 - 社区条目：`market-submission/wanzaixiaoxin__dsh-art-resource-search.yml`
 - 社区目录首次收录 PR：#22134（已合并，2026-12-11）
 - 本轮条目更新 PR：<https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27542>（CI `check` success，mergeable）
+- 开放插件市场（dshopen.org）收录申请：<https://github.com/polang233/dsh-plugin-index/issues/1394>（OPEN，等待审核；按固定 GitHub commit 提交）
 
 ## v0.3.0 已完成
 

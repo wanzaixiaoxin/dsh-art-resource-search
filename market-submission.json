@@ -78,5 +78,7 @@
     "reason": "author account requires 2FA (or a granular token with 2FA bypass) to publish; not needed for catalog listing",
     "impact": "market card will not show download counts; install path is GitHub source with commit lock"
   },
-  "blockers": []
+  "blockers": [],
+  "openPluginMarketIssue": "https://github.com/polang233/dsh-plugin-index/issues/1394",
+  "openPluginMarketStatus": "issue-open"
 }
