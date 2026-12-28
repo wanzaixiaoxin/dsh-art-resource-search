@@ -5,7 +5,7 @@
 - 当前版本：`v0.3.0`（tag 已推送，Release：<https://github.com/wanzaixiaoxin/dsh-art-resource-search/releases/tag/v0.3.0>，附件 `dsh-art-resource-search-0.3.0.tgz`，35952 字节）
 - 社区条目：`market-submission/wanzaixiaoxin__dsh-art-resource-search.yml`
 - 社区目录首次收录 PR：#22134（已合并，2026-12-11）
-- 本轮条目更新 PR：见 `market-submission.json` 的 `catalogUpdatePr`
+- 本轮条目更新 PR：<https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27542>（CI `check` success，mergeable）
 
 ## v0.3.0 已完成
 
@@ -16,7 +16,7 @@
 | `npm pack` | ✅ 7 文件 / 36.0 kB |
 | `node --use-system-ca scripts/smoke.mjs` | ✅ 36/36（16 个引擎实跑 + 相关度回归 + 筛选 + Host 代理） |
 | 安装副本复测（解包 tgz 后 `SMOKE_ROOT` 跑 smoke） | ✅ 36/36 |
-| 社区目录条目（已收录） | ✅ PR #22134 merged；本轮再提描述更新 PR |
+| 社区目录条目（已收录） | ✅ PR #22134 merged；本轮描述更新 PR #27542 已开，CI success |
 
 ## v0.3.0 发布记录
 
