@@ -27,7 +27,7 @@ const clientCode = fs.readFileSync(new URL('lib/client.js', root), 'utf8')
 // Expose the fetchers to this test only; the shipped file stays untouched.
 const patchedCode = clientCode.replace(
 	'exports.apply=apply',
-	'exports.apply=apply;exports.__debug={Page:Page,Catalog:Catalog,Detail:Detail,containsWord:containsWord,scoreAsset:scoreAsset,fetchSketchfab:fetchSketchfab,fetch3DTextures:fetch3DTextures,fetchMet:fetchMet,fetchGameIcons:fetchGameIcons,fetchKenney:fetchKenney,fetchQuaternius:fetchQuaternius,fetchMint3D:fetchMint3D,fetchHorrd:fetchHorrd,fetchGoogleFonts:fetchGoogleFonts,resolvePolyHavenDownload:resolvePolyHavenDownload,loadGResourceCatalog:loadGResourceCatalog,GRESOURCE_SNAPSHOT:GRESOURCE_SNAPSHOT,loadSources:loadSources,defaultSources:defaultSources,SOURCES_KEY:SOURCES_KEY,SOURCES_VERSION:SOURCES_VERSION}',
+	'exports.apply=apply;exports.__debug={Page:Page,Catalog:Catalog,Detail:Detail,containsWord:containsWord,scoreAsset:scoreAsset,matchSearchFilters:matchSearchFilters,distinctValues:distinctValues,fetchPolyHaven:fetchPolyHaven,fetchCleveland:fetchCleveland,fetchNASA3D:fetchNASA3D,fetchPolyPizza:fetchPolyPizza,fetchOpenGameArt:fetchOpenGameArt,fetchSketchfab:fetchSketchfab,fetch3DTextures:fetch3DTextures,fetchMet:fetchMet,fetchGameIcons:fetchGameIcons,fetchKenney:fetchKenney,fetchQuaternius:fetchQuaternius,fetchMint3D:fetchMint3D,fetchHorrd:fetchHorrd,fetchGoogleFonts:fetchGoogleFonts,resolvePolyHavenDownload:resolvePolyHavenDownload,loadGResourceCatalog:loadGResourceCatalog,GRESOURCE_SNAPSHOT:GRESOURCE_SNAPSHOT,loadSources:loadSources,defaultSources:defaultSources,SOURCES_KEY:SOURCES_KEY,SOURCES_VERSION:SOURCES_VERSION}',
 )
 let captured = null
 const store = new Map()
@@ -117,6 +117,21 @@ await check('client locale keys stay in sync (zh/en)', () => {
 	return `${zhKeys.length} keys`
 })
 
+await check('search result filters match license, source and kind', () => {
+	const match = clientExports.__debug.matchSearchFilters
+	const distinct = clientExports.__debug.distinctValues
+	const row = { license: 'CC0', source: 'Poly Haven', kind: 'Poly Haven HDRI' }
+	assert(match(row, { license: 'CC0' }), 'license filter rejected a match')
+	assert(!match(row, { license: 'CC-BY 3.0（需署名）' }), 'license filter accepted a mismatch')
+	assert(match(row, { source: 'Poly Haven' }), 'source filter rejected a match')
+	assert(!match(row, { source: 'ambientCG' }), 'source filter accepted a mismatch')
+	assert(match(row, { kind: 'Poly Haven HDRI' }), 'kind filter rejected a match')
+	assert(match(row, {}), 'empty filters rejected a row')
+	const values = distinct([row, row, { license: 'CC0' }], 'license')
+	assert(values.length === 1 && values[0] === 'CC0', `distinct mismatch: ${values}`)
+	return 'license/source/kind + distinct'
+})
+
 await check('client renders search page, catalog tab and detail actions', () => {
 	function walk(node, visit) {
 		if (node == null) return
@@ -154,18 +169,22 @@ await check('client renders search page, catalog tab and detail actions', () => 
 await check('client wires every shipped source engine', () => {
 	const src = clientCode
 	const ids = ['polyhaven', 'ambientcg', 'sketchfab', 'nasa', '3dtextures', 'met', 'gameicons',
-		'kenney', 'quaternius', 'mint3d', 'horrd', 'googlefonts']
+		'kenney', 'quaternius', 'mint3d', 'horrd', 'googlefonts',
+		'cleveland', 'nasa3d', 'polypizza', 'opengameart']
 	for (const id of ids) {
 		assert(src.includes(`engine: '${id}'`), `missing default source: ${id}`)
 	}
 	for (const engine of ['fetchPolyHaven', 'fetchAmbientCG', 'fetchSketchfab', 'fetchNASA',
 		'fetch3DTextures', 'fetchMet', 'fetchGameIcons', 'fetchKenney', 'fetchQuaternius',
-		'fetchMint3D', 'fetchHorrd', 'fetchGoogleFonts']) {
+		'fetchMint3D', 'fetchHorrd', 'fetchGoogleFonts',
+		'fetchCleveland', 'fetchNASA3D', 'fetchPolyPizza', 'fetchOpenGameArt']) {
 		assert(src.includes(`function ${engine}`), `missing implementation: ${engine}`)
 		assert(src.includes(`await ${engine}(`), `engine never dispatched: ${engine}`)
 	}
+	assert(clientExports.__debug.defaultSources().some((s) => s.id === 'polyhaven-hdri'), 'missing polyhaven hdri source')
 	assert(src.includes('migrateSources'), 'persisted source lists would miss the new sources')
-	return `${clientExports.__debug.defaultSources().length} default sources, 12 engines`
+	const defs = clientExports.__debug.defaultSources()
+	return `${defs.length} default sources, ${new Set(defs.map((s) => s.engine)).size} engines`
 })
 
 await check('existing installs receive the new default sources', () => {
@@ -258,6 +277,24 @@ await check('polyhaven download resolver returns a real file URL', async () => {
 	const url = await clientExports.__debug.resolvePolyHavenDownload('rock_01')
 	assert(/^https:\/\/dl\.polyhaven\.org\//.test(url), `bad url: ${url}`)
 	return url.split('/').slice(-2).join('/')
+})
+
+await check('polyhaven hdri source returns CC0 HDRI rows', async () => {
+	const rows = await clientExports.__debug.fetchPolyHaven(
+		{ url: 'https://api.polyhaven.com/assets?t=hdris' }, ['sunset'],
+	)
+	assert(rows.length > 0, 'engine returned nothing')
+	const row = rows[0]
+	assert(row.license === 'CC0', `bad license: ${row.license}`)
+	assert(/^https:\/\/polyhaven\.com\/a\//.test(row.link), `bad link: ${row.link}`)
+	assert(/^https:\/\/cdn\.polyhaven\.com\//.test(row.thumb), `bad thumb: ${row.thumb}`)
+	return `${rows.length} rows, e.g. ${row.name}`
+})
+
+await check('polyhaven download resolver handles HDRI files', async () => {
+	const url = await clientExports.__debug.resolvePolyHavenDownload('aarfontein_broken_dam')
+	assert(/\.(hdr|exr)$/.test(url), `bad HDRI url: ${url}`)
+	return url.split('/').slice(-1)[0]
 })
 
 await check('engine 3dtextures maps real CC0 textures', async () => {
@@ -373,6 +410,19 @@ function call({ url, method = 'GET' }) {
 	return Promise.resolve(route.handler({ url, method }, res)).then(() => res)
 }
 
+function proxyFetchThroughHost() {
+	const originalFetch = sandbox.fetch
+	sandbox.fetch = (url, opts) => typeof url === 'string' && url.startsWith('/__art_assets_proxy__')
+		? call({ url, method: opts?.method || 'GET' }).then((r) => ({
+			ok: r.statusCode >= 200 && r.statusCode < 300,
+			status: r.statusCode,
+			json: async () => JSON.parse(r.body),
+			text: async () => r.body,
+		}))
+		: originalFetch(url, opts)
+	return () => { sandbox.fetch = originalFetch }
+}
+
 await check('host rejects an unknown proxy path', async () => {
 	const res = await call({ url: '/__art_assets_proxy__/nostream' })
 	assert(res.statusCode === 400, `expected 400, got ${res.statusCode}`)
@@ -438,6 +488,77 @@ await check('host forwards a real 3DTextures.me query', async () => {
 	assert(Array.isArray(items) && items.length > 0, 'upstream payload missing posts')
 	assert(/^https:\/\/3dtextures\.me\//.test(items[0].link), `bad link: ${items[0].link}`)
 	return `${items.length} posts`
+})
+
+await check('host + client: Cleveland Museum of Art CC0 reference images', async () => {
+	const res = await call({ url: '/__art_assets_proxy__/cleveland?q=flower' })
+	assert(res.statusCode === 200, `expected 200, got ${res.statusCode}: ${String(res.body).slice(0, 160)}`)
+	const body = JSON.parse(res.body)
+	assert(Array.isArray(body.data) && body.data.length > 0, 'no Cleveland data')
+	assert(body.data.every((x) => x.share_license_status === 'CC0'), 'non-CC0 Cleveland row')
+	const restore = proxyFetchThroughHost()
+	const rows = await clientExports.__debug.fetchCleveland({ url: PROXY_URL('/cleveland?q={q}') }, ['flower'])
+	restore()
+	assert(rows.length > 0, 'Cleveland client returned nothing')
+	assert(rows.every((r) => r.license === 'CC0'), 'bad Cleveland license')
+	assert(rows[0].thumb.startsWith('https://openaccess-cdn.clevelandart.org/'), `bad thumb: ${rows[0].thumb}`)
+	return `${rows.length} rows, e.g. ${rows[0].name}`
+})
+
+await check('engine nasa3d indexes NASA 3D Resources GLB models', async () => {
+	const rows = await clientExports.__debug.fetchNASA3D(
+		{ url: 'https://api.github.com/repos/nasa/NASA-3D-Resources/git/trees/master?recursive=1' }, ['apollo'],
+	)
+	assert(rows.length > 0, 'nasa3d returned nothing')
+	assert(rows.some((r) => /apollo/i.test(r.name)), 'no Apollo model matched')
+	const row = rows[0]
+	assert(row.download.startsWith('https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/'), `bad download: ${row.download}`)
+	assert(row.license === '公有领域', `bad license: ${row.license}`)
+	return `${rows.length} rows, e.g. ${row.name}`
+})
+
+await check('host + client: Poly Pizza search with per-item licence', async () => {
+	const res = await call({ url: '/__art_assets_proxy__/polypizza?q=chair' })
+	assert(res.statusCode === 200, `expected 200, got ${res.statusCode}: ${String(res.body).slice(0, 160)}`)
+	const body = JSON.parse(res.body)
+	assert(Array.isArray(body.results) && body.results.length > 0, 'no Poly Pizza results')
+	assert(body.results.every((x) => typeof x.licence === 'string'), 'licence missing')
+	const restore = proxyFetchThroughHost()
+	const rows = await clientExports.__debug.fetchPolyPizza({ url: PROXY_URL('/polypizza?q={q}') }, ['chair'])
+	restore()
+	assert(rows.length > 0, 'Poly Pizza client returned nothing')
+	assert(rows.every((r) => /CC0|CC-BY/.test(r.license)), 'Poly Pizza licence missing')
+	assert(rows.every((r) => r.link.startsWith('https://poly.pizza/')), 'bad Poly Pizza link')
+	return `${rows.length} rows, e.g. ${rows[0].name}`
+})
+
+await check('host + client: OpenGameArt CC0 search results parse', async () => {
+	const res = await call({ url: '/__art_assets_proxy__/opengameart?q=tree' })
+	assert(res.statusCode === 200, `expected 200, got ${res.statusCode}: ${String(res.body).slice(0, 160)}`)
+	const body = JSON.parse(res.body)
+	assert(Array.isArray(body.items) && body.items.length > 0, 'no OpenGameArt items')
+	assert(body.total >= 421, `unexpected CC0 total: ${body.total}`)
+	assert(body.items.every((x) => x.license === 'CC0'), 'non-CC0 OpenGameArt item')
+	const restore = proxyFetchThroughHost()
+	const rows = await clientExports.__debug.fetchOpenGameArt({ url: PROXY_URL('/opengameart?q={q}') }, ['tree'])
+	restore()
+	assert(rows.length > 0, 'OpenGameArt client returned nothing')
+	assert(rows.some((r) => /tree/i.test(r.name)), 'no tree title match')
+	assert(rows.every((r) => r.link.startsWith('https://opengameart.org/content/')), 'bad OpenGameArt link')
+	return `${body.total} CC0 total, ${rows.length} rows, e.g. ${rows[0].name}`
+})
+
+await check('host + client: Sketchfab CC-BY source returns CC-BY license labels', async () => {
+	const res = await call({ url: '/__art_assets_proxy__/sketchfab-ccby?q=chair' })
+	assert(res.statusCode === 200, `expected 200, got ${res.statusCode}: ${String(res.body).slice(0, 160)}`)
+	const body = JSON.parse(res.body)
+	assert(Array.isArray(body.results) && body.results.length > 0, 'no Sketchfab CC-BY results')
+	const restore = proxyFetchThroughHost()
+	const rows = await clientExports.__debug.fetchSketchfab({ id: 'sketchfab-ccby', url: PROXY_URL('/sketchfab-ccby?q={q}') }, ['chair'])
+	restore()
+	assert(rows.length > 0, 'Sketchfab CC-BY client returned nothing')
+	assert(rows.some((r) => /CC-BY/.test(r.license)), 'CC-BY license label missing')
+	return `${rows.length} rows, e.g. ${rows[0].name} (${rows[0].license})`
 })
 
 function PROXY_URL(path) {
