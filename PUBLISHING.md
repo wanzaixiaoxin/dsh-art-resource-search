@@ -2,7 +2,7 @@
 
 - 作者：`wanzaixiaoxin`
 - 仓库：<https://github.com/wanzaixiaoxin/dsh-art-resource-search>
-- 版本：`v0.1.1`（tag 已推送，Release 已建，附件 `dsh-art-resource-search-0.1.1.tgz` 16376 字节）
+- 版本：`v0.2.0`（tag 已推送，Release 已建：<https://github.com/wanzaixiaoxin/dsh-art-resource-search/releases/tag/v0.2.0>，附件 `dsh-art-resource-search-0.2.0.tgz` 32667 字节）
 - 社区条目：`market-submission/wanzaixiaoxin__dsh-art-resource-search.yml`
 - 提交 PR：<https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/22134>
 
@@ -12,11 +12,19 @@
 | --- | --- |
 | 公开 GitHub 仓库 + `dsh-plugin` topic | ✅ 已完成并核验 |
 | 首次提交推送 `main` | ✅ `f8c5d95` |
-| tag `v0.1.0` / `v0.1.1` + Release + tgz 附件 | ✅ 均已核验可下载 |
-| `npm pack` | ✅ 7 文件 / 16.0 KB |
-| `node scripts/smoke.mjs` | ✅ 14/14（三个新引擎实跑 + Host 代理） |
-| 安装副本复测（`npm install <tgz>`） | ✅ 14/14 |
-| 社区目录 PR #22134 | ✅ 已开，`mergeable_state=clean`，CI `check` 结论 success |
+| 最新提交推送 `main` | ✅ `c24df6b`（v0.2.0 资源链完善） |
+| tag `v0.1.0` / `v0.1.1` / `v0.2.0` + Release + tgz 附件 | ✅ 均已核验可下载 |
+| `npm pack` | ✅ 7 文件 / 32.7 KB |
+| `node scripts/smoke.mjs` | ✅ 28/28（12 个引擎实跑 + 相关度回归 + Host 代理） |
+| 安装副本复测（解包 tgz 后 `SMOKE_ROOT` 跑 smoke） | ✅ 28/28 |
+| 社区目录 PR #22134 | ✅ 已开，`mergeable_state=clean`，CI `check` 结论 success（对应 v0.1.1 条目） |
+
+## v0.2.0 发布记录
+
+- 参考 [wanzaixiaoxin/gresource](https://github.com/wanzaixiaoxin/gresource) 新增 5 个可检索源：Kenney、Quaternius、Mint 3D、Horrd、Google Fonts（12 个引擎 / 13 个默认源）
+- 新增「GResource 目录」标签页：90 条资源、13 个分类，内嵌 CC0 快照 + 上游刷新脚本
+- 直链下载、复制署名/授权；统一相关度打分、同名去重、每源最多 12 条
+- Release：<https://github.com/wanzaixiaoxin/dsh-art-resource-search/releases/tag/v0.2.0>
 
 ## npm 不是必需的
 

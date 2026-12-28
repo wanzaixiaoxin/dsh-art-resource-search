@@ -5,24 +5,26 @@
   "owner": "wanzaixiaoxin",
   "repo": "dsh-art-resource-search",
   "repoUrl": "https://github.com/wanzaixiaoxin/dsh-art-resource-search",
-  "release": "https://github.com/wanzaixiaoxin/dsh-art-resource-search/releases/tag/v0.1.1",
+  "release": "https://github.com/wanzaixiaoxin/dsh-art-resource-search/releases/tag/v0.2.0",
   "install": "dsh plugin --profile <profile> add github:wanzaixiaoxin/dsh-art-resource-search",
   "requiredFile": "data/plugins/wanzaixiaoxin__dsh-art-resource-search.yml",
   "entryFile": "market-submission/wanzaixiaoxin__dsh-art-resource-search.yml",
   "checklist": "PUBLISHING.md",
   "category": "tools",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "completed": {
     "publicRepo": "created with dsh-plugin topic",
     "initialCommit": "f8c5d959554428fd07bd730d4e9c5855964fe5ce",
     "releases": [
       "v0.1.0 — initial (tgz 13720 B)",
-      "v0.1.1 — adds 3DTextures.me, Met Museum, Game-Icons.net (tgz 16376 B)"
+      "v0.1.1 — adds 3DTextures.me, Met Museum, Game-Icons.net (tgz 16376 B)",
+      "v0.2.0 — gresource catalog, 5 more engines, direct downloads, relevance fix (tgz 32667 B)"
     ],
     "sourcesV011": ["polyhaven", "polyhaven-tex", "ambientcg", "sketchfab", "nasa", "3dtextures", "met", "gameicons"],
-    "npmPack": "7 files, 16.0 KB",
-    "smokeTest": "14/14 source tree",
-    "installedTarballSmokeTest": "14/14",
+    "sourcesV020": ["polyhaven", "polyhaven-tex", "ambientcg", "sketchfab", "nasa", "3dtextures", "met", "gameicons", "kenney", "quaternius", "mint3d", "horrd", "googlefonts"],
+    "npmPack": "7 files, 32.7 KB",
+    "smokeTest": "28/28 source tree",
+    "installedTarballSmokeTest": "28/28",
     "catalogPr": "PR #22134 open, 1 file, 2 commits, mergeable_state=clean; CI check success on the updated head ef4bd839"
   },
   "npm": {
