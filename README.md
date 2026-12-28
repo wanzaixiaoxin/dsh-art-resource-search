@@ -1,22 +1,34 @@
 # DSH Art Resource Search
 
-在 DSH 侧栏内搜索并预览 3D 模型、PBR 材质、贴图与参考图片。支持 Poly Haven、ambientCG、Sketchfab 可下载 CC0 模型、NASA 图片库、3DTextures.me、大都会博物馆 Met、Game-Icons.net；部分数据源经本机 DSH Host 同源代理访问。
+在 DSH 侧栏完成美术资源的**检索 → 授权核验 → 下载/署名 → 全量目录发现**链路。支持 Poly Haven、ambientCG、Sketchfab CC0、Kenney、Quaternius、Mint Free 3D Models、Horrd、NASA 图片库、3DTextures.me、大都会博物馆 Met、Game-Icons.net、Google Fonts，并内置 [wanzaixiaoxin/gresource](https://github.com/wanzaixiaoxin/gresource) 全量免费素材索引（90 条、13 个分类）。
+
+## 资源链
+
+1. **资源搜索**：按中英文关键词并行查询 12 类引擎，结果卡片展示类型、授权、来源与是否提供直链下载（↓）。
+2. **授权核验**：详情弹窗展示来源、作者、许可证、验证状态、面数/尺寸/文件大小与获取方式，并提供「复制署名/授权」。
+3. **直接获取**：ambientCG（2K-JPG zip）、Poly Haven（2K 文件 API 实时解析）、Mint（GLB）、Horrd（GLB/贴图）、Game-Icons（SVG）、Google Fonts（TTF）均支持下载直链或一键复制链接；Kenney、Quaternius、3DTextures.me、Sketchfab、Met、NASA 跳原页下载。
+4. **GResource 目录**：侧栏顶部切换到「GResource 目录」，按分类、CC0/可商用/需署名和关键词筛选 90 个免费素材站与工具，一键直达原站。目录内嵌 CC0 快照（离线可用），打开时自动尝试拉取上游最新数据。
 
 ## 数据源
 
-| 源 | 内容 | 授权 | 接入方式 |
-| --- | --- | --- | --- |
-| Poly Haven | 3D 模型 / PBR 贴图 / HDRI | CC0 | 官方 API，浏览器直连 |
-| ambientCG | PBR 材质 / 模型 | CC0 | Host 同源代理 |
-| Sketchfab | 仅 API 标记可下载且 CC0 的模型 | CC0 | Host 同源代理 |
-| NASA 图片库 | 航天影像与参考图 | 逐项核验 | Host 同源代理 |
-| 3DTextures.me | 无缝 PBR 贴图 | CC0（站点声明） | WordPress REST，浏览器直连 |
-| 大都会博物馆 Met | 艺术参考图 | 公有领域标记仅代表作品本身 | 官方 API，浏览器直连 |
-| Game-Icons.net | 4200+ SVG 图标 | CC-BY 3.0（**须署名作者**） | 上游图标库索引，浏览器直连 |
+| 源 | 内容 | 授权 | 接入方式 | 直链下载 |
+| --- | --- | --- | --- | --- |
+| Poly Haven（模型/贴图） | 3D 模型 / PBR 贴图 / HDRI | CC0 | 官方 API，浏览器直连 | 2K 文件 API 解析 |
+| ambientCG | PBR 材质 / 模型 | CC0 | Host 同源代理 | 2K-JPG zip |
+| Sketchfab | 仅 API 标记可下载且 CC0 的模型 | CC0 | Host 同源代理 | 需登录，跳原页 |
+| NASA 图片库 | 航天影像与参考图 | 逐项核验 | Host 同源代理 | 跳原页 |
+| 3DTextures.me | 无缝 PBR 贴图 | CC0（站点声明） | WordPress REST，经 Host 代理 | 跳原页 |
+| 大都会博物馆 Met | 艺术参考图 | 公有领域标记仅代表作品本身 | 官方 API，浏览器直连 | 跳原页 |
+| Game-Icons.net | 4200+ SVG 图标 | CC-BY 3.0（**须署名作者**） | 上游 GitHub 索引，浏览器直连 | SVG 直链 |
+| Kenney.nl | 219 个 2D/3D/UI/音频素材包 | CC0 | Host 代理解析官网分页 | 跳素材包页 |
+| Quaternius | 85 个低多边形素材包 | CC0 | 官网目录，浏览器直连 | 跳素材包页 |
+| Mint Free 3D Models | 9,659 个带贴图 GLB 模型 | CC0 | 官方 `catalog.json`，浏览器直连 | GLB 直链 |
+| Horrd | 5,737 个模型与贴图 | CC0-1.0（逐条标注） | 官方 `catalog.json`，浏览器直连 | GLB/贴图直链 |
+| Google Fonts | 开源 TTF 字体 | OFL / Apache / UFL | 上游 GitHub 文件树，默认停用 | TTF 直链 |
 
-后三个源来自 [wanzaixiaoxin/gresource](https://github.com/wanzaixiaoxin/gresource) 免费素材索引里可程序化访问的部分。索引中其余站点（Kenney、OpenGameArt、itch.io、Pixabay、Freesound 等）没有免密钥公开 API，或不允许跨域，因此没有接入；填 URL 硬接会直接报 CORS 错误。
+Mint 与 Horrd 的目录约 5–7 MB，首次检索需数秒，之后本会话内缓存；Google Fonts 同理，默认停用以免拖慢常规搜索，可在「管理搜索源」中启用。Game-Icons 首次搜索拉取一次图标索引（约 1 MB），本会话内缓存。
 
-Game-Icons 首次搜索会拉取一次图标索引（约 4200 个文件，数秒），本会话内缓存。
+其余 gresource 站点（OpenGameArt、itch.io、Pixabay、Freesound、Mixamo、Textures.com 等）没有免密钥公开 API、需要登录或不允许跨域，因此收录在「GResource 目录」中直达原站，不伪装成可搜索源。
 
 ## 安装
 
@@ -26,41 +38,39 @@ Game-Icons 首次搜索会拉取一次图标索引（约 4200 个文件，数秒
 dsh plugin --profile <profile> add github:wanzaixiaoxin/dsh-art-resource-search
 ```
 
-也可在 Releases 页下载 `dsh-art-resource-search-0.1.1.tgz` 后本地安装。安装或升级后按宿主提示重启或刷新。本包尚未发布到 npm，原因见 [PUBLISHING.md](PUBLISHING.md)。
+也可在 Releases 页下载 `dsh-art-resource-search-0.2.0.tgz` 后本地安装。安装或升级后按宿主提示重启或刷新。本包尚未发布到 npm，原因见 [PUBLISHING.md](PUBLISHING.md)。
 
 ## 授权提示
 
-- **Poly Haven**：CC0。https://polyhaven.com/license
-- **ambientCG**：CC0。https://ambientcg.com/license
+- **Poly Haven / ambientCG / Kenney / Quaternius / Mint / Horrd**：CC0，可商用、免署名；Horrd 逐条标注许可，Mint 目录还汇总了 Kenney、Quaternius、Poly Haven、Smithsonian 等原始 CC0 来源。
 - **Sketchfab**：只查询 API 标记为可下载且 CC0 的模型；单条授权仍要看原页。https://api.sketchfab.com
 - **NASA Images**：参考图片，不是 3D 模型库；授权与署名要求逐条不同，用前核对原页。
 - **3DTextures.me**：站点声明 CC0，逐条复核更稳。
 - **Met**：`isPublicDomain` 只描述作品本身，摄影/修复版权另计。
-- **Game-Icons.net**：CC-BY 3.0，**分发时必须署名图标作者**（结果卡片里带作者名）。
+- **Game-Icons.net**：CC-BY 3.0，**分发时必须署名图标作者**（结果卡片与详情里带作者名）。
+- **Google Fonts**：按字体家族目录区分 OFL / Apache / UFL，商用前看原页。
+- **GResource 目录**：许可标签来自索引，商用/署名列只作筛选参考，最终以每个资源原页为准。索引文档本身采用 CC0 1.0 发布，本插件内嵌其结构化快照并保留上游署名。
 
 搜索源可在插件「管理搜索源」中启停、编辑或删除。自定义 JSON 源需填写 API URL、列表路径及字段映射。浏览器安全策略要求目标 API 开放 CORS；不开放 CORS 的源需由插件 Host 代理支持，不能仅靠填写 URL 绕过。
 
-搜索结果仅用于发现与预览。商业使用、再分发和署名义务以每个资源原始页面及其许可证为准；不要把来源网站整体授权状态当作单条资源授权。
-
-搜索源可在插件「管理搜索源」中启停、编辑或删除。自定义 JSON 源需填写 API URL、列表路径及字段映射。浏览器安全策略要求目标 API 开放 CORS；不开放 CORS 的源需由插件 Host 代理支持，不能仅靠填写 URL 绕过。
-
-搜索结果仅用于发现与预览。商业使用、再分发和署名义务以每个资源原始页面及其许可证为准；不要把来源网站整体授权状态当作单条资源授权。
+搜索结果仅用于发现、预览与获取。商业使用、再分发和署名义务以每个资源原始页面及其许可证为准；不要把来源网站整体授权状态当作单条资源授权。
 
 ## 当前限制
 
-本插件使用固定的中英关键词映射与本地相关度排序，不调用大模型。搜索质量受各资源站 API 的目录内容与关键词影响；模型可能出现近似词误匹配，预览页会展示原始来源与授权信息供复核。
+本插件使用固定的中英关键词映射与本地相关度排序，不调用大模型。所有源共用同一个字段打分器（名称 10 分、标签 5 分、分类 3 分、描述 1 分，整词匹配并兼容简单复数），不采用 API 返回顺序；同名去重，且每个来源最多进入 12 条，避免单一来源刷屏。搜索质量仍受各资源站 API 的目录内容与关键词影响，预览页会展示原始来源与授权信息供复核。
 
-Host 同源代理仅转发代码内白名单的 ambientCG、Sketchfab 与 NASA API，不接受任意目标 URL，避免成为开放代理。添加新源需审查其 API、授权、CORS/代理需求后再改代码。
+Host 同源代理仅转发代码内白名单的 ambientCG、Sketchfab、NASA、3DTextures.me 与 Kenney，不接受任意目标 URL，避免成为开放代理；Kenney 全量目录在 Host 侧缓存 30 分钟。添加新源需审查其 API、授权、CORS/代理需求后再改代码。
 
 ## 开发与发布
 
 ```sh
-node scripts/smoke.mjs      # 14 项冒烟测试：结构、源迁移、三个新引擎实跑、Host 代理
-npm pack --dry-run          # 预览发布文件（7 个）
+node scripts/smoke.mjs          # 28 项冒烟测试：结构、目录快照、12 个引擎实跑、相关度回归、下载解析、Host 代理
+node scripts/sync-gresource.mjs # 从 gresource 上游刷新内嵌目录快照
+npm pack --dry-run              # 预览发布文件（7 个）
 ```
 
-分发走 GitHub（tag `v0.1.1` + Release 附件），社区目录条目不依赖 npm：`awesome-dsh-plugin` 的条目只记录仓库地址、分类与描述，dsh-m 用 `github:wanzaixiaoxin/dsh-art-resource-search` 按 tag 锁定 commit 安装。剩余步骤见 [PUBLISHING.md](PUBLISHING.md)。
+分发走 GitHub（tag `v0.2.0` + Release 附件），社区目录条目不依赖 npm：`awesome-dsh-plugin` 的条目只记录仓库地址、分类与描述，dsh-m 用 `github:wanzaixiaoxin/dsh-art-resource-search` 按 tag 锁定 commit 安装。现有 `market-submission.json` 记录 v0.1.1 的 PR 状态，v0.2.0 待新 tag/Release 后更新。
 
 ## License
 
-MIT
+MIT（内嵌 gresource 目录数据遵循上游 CC0 1.0）

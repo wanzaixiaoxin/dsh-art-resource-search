@@ -1,11 +1,11 @@
 {
   "name": "dsh-art-resource-search",
-  "version": "0.1.1",
-  "description": "Search and preview 3D models, PBR materials and reference imagery from Poly Haven, ambientCG, Sketchfab CC0 and NASA.",
+  "version": "0.2.0",
+  "description": "Search, verify licenses and download 3D models, PBR materials, icons, fonts and reference imagery from Poly Haven, ambientCG, Sketchfab CC0, Kenney, Quaternius, Mint, Horrd and more, plus the full gresource catalog.",
   "icon": "./icon.svg",
   "meta": {
     "title": "DSH 美术资源搜索",
-    "description": "在侧栏搜索并预览 3D 模型、PBR 材质与参考图片。"
+    "description": "在侧栏检索资源、核对授权并直达下载，内置 gresource 全量目录。"
   },
   "type": "module",
   "main": "lib/index.js",
@@ -17,7 +17,7 @@
   "files": ["lib/index.js", "lib/client.js", "cordis.patch.yml", "README.md", "LICENSE", "icon.svg"],
   "scripts": { "test": "node scripts/smoke.mjs" },
   "publishConfig": { "registry": "https://registry.npmjs.org/", "access": "public" },
-  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "3d-assets", "textures", "polyhaven", "ambientcg", "sketchfab"],
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "3d-assets", "textures", "polyhaven", "ambientcg", "sketchfab", "kenney", "mint-3d", "gresource"],
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/wanzaixiaoxin/dsh-art-resource-search.git" },
   "homepage": "https://github.com/wanzaixiaoxin/dsh-art-resource-search#readme",
