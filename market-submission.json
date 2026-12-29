@@ -2,7 +2,7 @@
   "status": "v0.4.0-released",
   "community": "awesome-dsh-plugin",
   "pullRequest": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/22134",
-  "catalogUpdatePr": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27542",
+  "catalogUpdatePr": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27912",
   "owner": "wanzaixiaoxin",
   "repo": "dsh-art-resource-search",
   "repoUrl": "https://github.com/wanzaixiaoxin/dsh-art-resource-search",
@@ -51,7 +51,7 @@
     "npmPack": "7 files, 38.9 kB (38930 B), sha256 047236B6F913E8D12DB6CD58038452C5B90BBAA8F57C5416970F191773DF98B9",
     "smokeTest": "39/39 source tree",
     "installedTarballSmokeTest": "39/39",
-    "catalogPr": "PR #22134 merged 2026-12-11",
+    "catalogPr": "PR #22134 merged 2026-12-11; description update PR #27912 CI success",
     "sourcesV030": [
       "polyhaven",
       "polyhaven-tex",

@@ -5,7 +5,7 @@
 - 当前版本：`v0.4.0`（tag 已推送，Release：<https://github.com/wanzaixiaoxin/dsh-art-resource-search/releases/tag/v0.4.0>，附件 `dsh-art-resource-search-0.4.0.tgz`，38930 字节）
 - 社区条目：`market-submission/wanzaixiaoxin__dsh-art-resource-search.yml`
 - 社区目录首次收录 PR：#22134（已合并，2026-12-11）
-- 本轮条目更新 PR：见 `market-submission.json` 的 `catalogUpdatePr`
+- 本轮条目更新 PR：<https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27912>（CI `check` success，mergeable）
 
 ## v0.4.0 已完成
 
