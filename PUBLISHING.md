@@ -2,33 +2,32 @@
 
 - 作者：`wanzaixiaoxin`
 - 仓库：<https://github.com/wanzaixiaoxin/dsh-art-resource-search>
-- 当前版本：`v0.3.0`（tag 已推送，Release：<https://github.com/wanzaixiaoxin/dsh-art-resource-search/releases/tag/v0.3.0>，附件 `dsh-art-resource-search-0.3.0.tgz`，35952 字节）
+- 当前版本：`v0.4.0`（tag 已推送，Release：<https://github.com/wanzaixiaoxin/dsh-art-resource-search/releases/tag/v0.4.0>，附件 `dsh-art-resource-search-0.4.0.tgz`，38930 字节）
 - 社区条目：`market-submission/wanzaixiaoxin__dsh-art-resource-search.yml`
 - 社区目录首次收录 PR：#22134（已合并，2026-12-11）
-- 本轮条目更新 PR：<https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27542>（CI `check` success，mergeable）
-- 开放插件市场（dshopen.org）收录申请：<https://github.com/polang233/dsh-plugin-index/issues/1394>（OPEN，等待审核；按固定 GitHub commit 提交）
+- 本轮条目更新 PR：见 `market-submission.json` 的 `catalogUpdatePr`
 
-## v0.3.0 已完成
+## v0.4.0 已完成
 
 | 项 | 状态 |
 | --- | --- |
-| 最新提交推送 `main` | ✅ 见 v0.3.0 tag |
-| tag `v0.3.0` + Release + tgz 附件 | ✅ 35952 字节，SHA-256 `B9D5F2D399B2B3BBAB905F41779885A0CE6F820500B3A90E055C294D9C285D49` |
-| `npm pack` | ✅ 7 文件 / 36.0 kB |
-| `node --use-system-ca scripts/smoke.mjs` | ✅ 36/36（16 个引擎实跑 + 相关度回归 + 筛选 + Host 代理） |
-| 安装副本复测（解包 tgz 后 `SMOKE_ROOT` 跑 smoke） | ✅ 36/36 |
-| 社区目录条目（已收录） | ✅ PR #22134 merged；本轮描述更新 PR #27542 已开，CI success |
+| 最新提交推送 `main` | ✅ 见 v0.4.0 tag |
+| tag `v0.4.0` + Release + tgz 附件 | ✅ 38930 字节，SHA-256 `047236B6F913E8D12DB6CD58038452C5B90BBAA8F57C5416970F191773DF98B9` |
+| `npm pack` | ✅ 7 文件 / 38.9 kB |
+| `node --use-system-ca scripts/smoke.mjs` | ✅ 39/39（17 个引擎实跑 + 资源大类 + 严格匹配 + 相关度回归 + Host 代理） |
+| 安装副本复测（解包 tgz 后 `SMOKE_ROOT` 跑 smoke） | ✅ 39/39 |
 
-## v0.3.0 发布记录
+## v0.4.0 发布记录
 
-- Poly Haven HDRI：新增 `polyhaven-hdri` 源，1,088 条，`SOURCES_VERSION` 3 → 5，`resolvePolyHavenDownload` 增加 HDRI 分支
-- 搜索结果新增 授权 / 来源 / 类型 三组筛选芯片（可叠加、可清除、显示筛选后条数）
-- 新增 5 个源：Cleveland Museum of Art（CC0）、NASA 3D Resources（257 GLB）、Poly Pizza（CC0 / CC-BY）、OpenGameArt CC0、Sketchfab (CC-BY，默认停用)
-- 16 个引擎 / 19 个默认源；smoke 36/36
-- Release：<https://github.com/wanzaixiaoxin/dsh-art-resource-search/releases/tag/v0.3.0>
+- 资源大类筛选（10 类）+ 严格匹配开关 + 候选池 60→120、每源 12→24 + 分页
+- 中文 UI / 特效 / 动效 / 风格词表扩充，短语原子匹配
+- 新增 `iconify` 引擎（296 套装 / 626,980 图标，逐集许可），17 引擎 / 20 默认源，`SOURCES_VERSION` 5→6
+- 修复 Kenney 缩略图 URL 的 HTML 实体转义
+- Release：<https://github.com/wanzaixiaoxin/dsh-art-resource-search/releases/tag/v0.4.0>
 
 ## 更早版本
 
+- v0.3.0 — Poly Haven HDRI、搜索筛选、Cleveland / NASA 3D / Poly Pizza / OpenGameArt CC0 / Sketchfab CC-BY
 - v0.2.0 — GResource 目录、12 引擎 / 13 默认源、直链下载、相关度修复
 - v0.1.1 — 3DTextures.me、Met、Game-Icons.net
 - v0.1.0 — 初版

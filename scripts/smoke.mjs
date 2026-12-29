@@ -27,7 +27,7 @@ const clientCode = fs.readFileSync(new URL('lib/client.js', root), 'utf8')
 // Expose the fetchers to this test only; the shipped file stays untouched.
 const patchedCode = clientCode.replace(
 	'exports.apply=apply',
-	'exports.apply=apply;exports.__debug={Page:Page,Catalog:Catalog,Detail:Detail,containsWord:containsWord,scoreAsset:scoreAsset,matchSearchFilters:matchSearchFilters,distinctValues:distinctValues,fetchPolyHaven:fetchPolyHaven,fetchCleveland:fetchCleveland,fetchNASA3D:fetchNASA3D,fetchPolyPizza:fetchPolyPizza,fetchOpenGameArt:fetchOpenGameArt,fetchSketchfab:fetchSketchfab,fetch3DTextures:fetch3DTextures,fetchMet:fetchMet,fetchGameIcons:fetchGameIcons,fetchKenney:fetchKenney,fetchQuaternius:fetchQuaternius,fetchMint3D:fetchMint3D,fetchHorrd:fetchHorrd,fetchGoogleFonts:fetchGoogleFonts,resolvePolyHavenDownload:resolvePolyHavenDownload,loadGResourceCatalog:loadGResourceCatalog,GRESOURCE_SNAPSHOT:GRESOURCE_SNAPSHOT,loadSources:loadSources,defaultSources:defaultSources,SOURCES_KEY:SOURCES_KEY,SOURCES_VERSION:SOURCES_VERSION}',
+	'exports.apply=apply;exports.__debug={Page:Page,Catalog:Catalog,Detail:Detail,containsWord:containsWord,scoreAsset:scoreAsset,categorize:categorize,matchAllWords:matchAllWords,CATEGORIES:CATEGORIES,matchSearchFilters:matchSearchFilters,distinctValues:distinctValues,fetchPolyHaven:fetchPolyHaven,fetchIconify:fetchIconify,fetchCleveland:fetchCleveland,fetchNASA3D:fetchNASA3D,fetchPolyPizza:fetchPolyPizza,fetchOpenGameArt:fetchOpenGameArt,fetchSketchfab:fetchSketchfab,fetch3DTextures:fetch3DTextures,fetchMet:fetchMet,fetchGameIcons:fetchGameIcons,fetchKenney:fetchKenney,fetchQuaternius:fetchQuaternius,fetchMint3D:fetchMint3D,fetchHorrd:fetchHorrd,fetchGoogleFonts:fetchGoogleFonts,resolvePolyHavenDownload:resolvePolyHavenDownload,loadGResourceCatalog:loadGResourceCatalog,GRESOURCE_SNAPSHOT:GRESOURCE_SNAPSHOT,loadSources:loadSources,defaultSources:defaultSources,SOURCES_KEY:SOURCES_KEY,SOURCES_VERSION:SOURCES_VERSION}',
 )
 let captured = null
 const store = new Map()
@@ -117,19 +117,43 @@ await check('client locale keys stay in sync (zh/en)', () => {
 	return `${zhKeys.length} keys`
 })
 
-await check('search result filters match license, source and kind', () => {
+await check('search result filters match category, license and source', () => {
 	const match = clientExports.__debug.matchSearchFilters
 	const distinct = clientExports.__debug.distinctValues
-	const row = { license: 'CC0', source: 'Poly Haven', kind: 'Poly Haven HDRI' }
+	const row = { license: 'CC0', source: 'Poly Haven', kind: 'Poly Haven HDRI', category: 'HDRI' }
 	assert(match(row, { license: 'CC0' }), 'license filter rejected a match')
 	assert(!match(row, { license: 'CC-BY 3.0（需署名）' }), 'license filter accepted a mismatch')
 	assert(match(row, { source: 'Poly Haven' }), 'source filter rejected a match')
 	assert(!match(row, { source: 'ambientCG' }), 'source filter accepted a mismatch')
-	assert(match(row, { kind: 'Poly Haven HDRI' }), 'kind filter rejected a match')
+	assert(match(row, { category: 'HDRI' }), 'category filter rejected a match')
+	assert(!match(row, { category: 'UI' }), 'category filter accepted a mismatch')
 	assert(match(row, {}), 'empty filters rejected a row')
 	const values = distinct([row, row, { license: 'CC0' }], 'license')
 	assert(values.length === 1 && values[0] === 'CC0', `distinct mismatch: ${values}`)
-	return 'license/source/kind + distinct'
+	return 'category/license/source + distinct'
+})
+
+await check('categorize maps source-specific kinds into stable categories', () => {
+	const cat = clientExports.__debug.categorize
+	const cases = [
+		[{ kind: 'Poly Haven HDRI', name: 'Sunset' }, 'HDRI'],
+		[{ kind: 'Poly Haven 贴图', name: 'Wood' }, '贴图材质'],
+		[{ kind: '3D模型 (GLB)', name: 'Tree' }, '3D模型'],
+		[{ kind: '图标 (SVG)', name: 'sword' }, '图标'],
+		[{ kind: '字体 (TTF)', name: 'Roboto' }, '字体'],
+		[{ kind: '参考图片', name: 'Cat' }, '参考图'],
+		[{ kind: '素材包', name: 'UI Pack - Pixel Adventure' }, 'UI'],
+		[{ kind: 'CC0 素材', name: 'Slash Effect Collection' }, '特效动效'],
+		[{ kind: 'CC0 素材', name: 'Battle Sound Effects' }, '音频'],
+		[{ kind: '素材包', name: 'Space Kit' }, '素材包'],
+	]
+	for (const [row, expected] of cases) {
+		assert(cat(row) === expected, `${row.name}: expected ${expected}, got ${cat(row)}`)
+	}
+	const matchAll = clientExports.__debug.matchAllWords
+	assert(matchAll({ name: 'Slash Effect Collection' }, ['slash', 'effect']), 'strict matcher rejected a true match')
+	assert(!matchAll({ name: 'Anime Cyberpunk Girl' }, ['anime', 'ui']), 'strict matcher accepted a false match')
+	return `${cases.length} cases + strict AND`
 })
 
 await check('client renders search page, catalog tab and detail actions', () => {
@@ -170,14 +194,14 @@ await check('client wires every shipped source engine', () => {
 	const src = clientCode
 	const ids = ['polyhaven', 'ambientcg', 'sketchfab', 'nasa', '3dtextures', 'met', 'gameicons',
 		'kenney', 'quaternius', 'mint3d', 'horrd', 'googlefonts',
-		'cleveland', 'nasa3d', 'polypizza', 'opengameart']
+		'cleveland', 'nasa3d', 'polypizza', 'opengameart', 'iconify']
 	for (const id of ids) {
 		assert(src.includes(`engine: '${id}'`), `missing default source: ${id}`)
 	}
 	for (const engine of ['fetchPolyHaven', 'fetchAmbientCG', 'fetchSketchfab', 'fetchNASA',
 		'fetch3DTextures', 'fetchMet', 'fetchGameIcons', 'fetchKenney', 'fetchQuaternius',
 		'fetchMint3D', 'fetchHorrd', 'fetchGoogleFonts',
-		'fetchCleveland', 'fetchNASA3D', 'fetchPolyPizza', 'fetchOpenGameArt']) {
+		'fetchCleveland', 'fetchNASA3D', 'fetchPolyPizza', 'fetchOpenGameArt', 'fetchIconify']) {
 		assert(src.includes(`function ${engine}`), `missing implementation: ${engine}`)
 		assert(src.includes(`await ${engine}(`), `engine never dispatched: ${engine}`)
 	}
@@ -584,6 +608,20 @@ await check('host + client: Sketchfab CC-BY source returns CC-BY license labels'
 	assert(rows.length > 0, 'Sketchfab CC-BY client returned nothing')
 	assert(rows.some((r) => /CC-BY/.test(r.license)), 'CC-BY license label missing')
 	return `${rows.length} rows, e.g. ${rows[0].name} (${rows[0].license})`
+})
+
+await check('engine iconify returns UI icons with per-set licenses', async () => {
+	const rows = await clientExports.__debug.fetchIconify(
+		{ url: 'https://api.iconify.design/search?query={q}&limit=32' }, ['house'],
+	)
+	assert(rows.length > 0, 'iconify returned nothing')
+	const row = rows[0]
+	assert(row.kind === '图标 (SVG)', `bad kind: ${row.kind}`)
+	assert(row.download.startsWith('https://api.iconify.design/') && row.download.endsWith('.svg'), `bad svg url: ${row.download}`)
+	assert(row.link.startsWith('https://icon-sets.iconify.design/'), `bad link: ${row.link}`)
+	assert(/^[A-Za-z0-9.\-+]+$/.test(row.license), `bad license: ${row.license}`)
+	assert(clientExports.__debug.categorize(row) === '图标', 'category mismatch')
+	return `${rows.length} icons, e.g. ${row.name} (${row.license})`
 })
 
 function PROXY_URL(path) {
