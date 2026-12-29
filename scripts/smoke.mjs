@@ -251,6 +251,31 @@ await check('engine mint3d returns direct GLB downloads', async () => {
 	return `${rows.length} rows, e.g. ${row.name}`
 })
 
+await check('Horrd keeps remote previews separate from downloadable models', async () => {
+	const originalFetch = sandbox.fetch
+	const preview = 'https://example.org/image.webp?width=256'
+	const source = 'https://example.org/material'
+	const items = [
+		{ id: 'cloth', title: 'Blue cloth', kind: 'Texture', license: 'CC0', original: source,
+			files: { Preview: { path: preview } } },
+		{ id: 'seat', title: 'Blue seat', kind: 'Model', license: 'CC0',
+			files: { Preview: { path: 'files/seat.png' }, GLB: { path: 'files/seat.glb' } } },
+	]
+	try {
+		sandbox.fetch = async () => ({ ok: true, json: async () => ({ items }) })
+		const rows = await clientExports.__debug.fetchHorrd({ url: 'fixture:blue' }, ['blue'])
+		const cloth = rows.find(r => r.key === 'cloth')
+		const seat = rows.find(r => r.key === 'seat')
+		assert(cloth.thumb === preview && cloth.link === source, 'remote preview or source changed')
+		assert(!cloth.download && !cloth.downloadNote, 'preview offered as a download')
+		assert(seat.thumb === 'https://horrd.com/assets/files/seat.png', 'relative preview failed')
+		assert(seat.download === 'https://horrd.com/assets/files/seat.glb', 'wrong model URL')
+		assert(seat.link === 'https://horrd.com/asset/seat', 'missing model detail link')
+	} finally {
+		sandbox.fetch = originalFetch
+	}
+})
+
 await check('engine horrd returns CC0 files with direct links', async () => {
 	const rows = await clientExports.__debug.fetchHorrd(
 		{ url: 'https://horrd.com/assets/catalog.json' }, ['chair'],

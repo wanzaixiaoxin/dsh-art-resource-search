@@ -6,7 +6,7 @@
 
 1. **资源搜索**：按中英文关键词并行查询 16 类引擎，结果卡片展示类型、授权、来源与是否提供直链下载（↓）；搜索结果支持按授权、来源和类型筛选（可叠加）。
 2. **授权核验**：详情弹窗展示来源、作者、许可证、验证状态、面数/尺寸/文件大小与获取方式，并提供「复制署名/授权」。
-3. **直接获取**：ambientCG（2K-JPG zip）、Poly Haven（2K 文件 API 实时解析）、Mint（GLB）、Horrd（GLB/贴图）、NASA 3D Resources（GLB）、Game-Icons（SVG）、Google Fonts（TTF）均支持下载直链或一键复制链接；Kenney、Quaternius、3DTextures.me、Sketchfab、Met、NASA 图片库、Cleveland Museum of Art、OpenGameArt、Poly Pizza 跳原页下载。
+3. **直接获取**：ambientCG（2K-JPG zip）、Poly Haven（2K 文件 API 实时解析）、Mint（GLB）、Horrd（提供 GLB 的条目）、NASA 3D Resources（GLB）、Game-Icons（SVG）、Google Fonts（TTF）均支持下载直链或一键复制链接；Kenney、Quaternius、3DTextures.me、Sketchfab、Met、NASA 图片库、Cleveland Museum of Art、OpenGameArt、Poly Pizza 跳原页下载。
 4. **GResource 目录**：侧栏顶部切换到「GResource 目录」，按分类、CC0/可商用/需署名和关键词筛选 90 个免费素材站与工具，一键直达原站。目录内嵌 CC0 快照（离线可用），打开时自动尝试拉取上游最新数据。
 
 ## 数据源
@@ -28,7 +28,7 @@
 | Quaternius | 85 个低多边形素材包 | CC0 | 官网目录，浏览器直连 | 跳素材包页 |
 | Poly Pizza | 低多边形 3D 模型 | CC0 / CC-BY（逐条 licence） | 经 Host 代理 | 跳原页 |
 | Mint Free 3D Models | 9,659 个带贴图 GLB 模型 | CC0 | 官方 `catalog.json`，浏览器直连 | GLB 直链 |
-| Horrd | 5,737 个模型与贴图 | CC0-1.0（逐条标注） | 官方 `catalog.json`，浏览器直连 | GLB/贴图直链 |
+| Horrd | 模型与贴图 | CC0-1.0（逐条标注） | 官方 `catalog.json`，浏览器直连 | GLB 直链，只有预览图时打开来源页 |
 | Google Fonts | 开源 TTF 字体 | OFL / Apache / UFL | 上游 GitHub 文件树，默认停用 | TTF 直链 |
 
 Poly Haven HDRI 目录约 1.2 MB（1,088 条），NASA 3D Resources 的 GitHub 仓库树约 0.4 MB（257 个 GLB），两者首次检索后本会话内缓存。Mint 与 Horrd 的目录约 5–7 MB，首次检索需数秒，之后本会话内缓存；Google Fonts 同理，默认停用以免拖慢常规搜索，可在「管理搜索源」中启用。Game-Icons 首次搜索拉取一次图标索引（约 1 MB），本会话内缓存。
