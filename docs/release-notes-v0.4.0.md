@@ -22,7 +22,7 @@
 
 ```
 node --use-system-ca scripts/smoke.mjs   →  39/39
-npm pack                                 →  7 files, 38930 bytes
+npm pack                                 →  7 files, 38986 bytes
 ```
 
 实测查询：`像素 UI` → 5 条全为 UI；`slash effect` → 4 条全为特效动效；`ui` → 33 条（含 24 个 Iconify 图标）；`武器` → 120 条候选 / 154 总候选。

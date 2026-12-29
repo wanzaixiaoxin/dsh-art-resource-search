@@ -21,7 +21,7 @@
       "v0.1.1 — adds 3DTextures.me, Met Museum, Game-Icons.net (tgz 16376 B)",
       "v0.2.0 — gresource catalog, 5 more engines, direct downloads, relevance fix (tgz 32667 B)",
       "v0.3.0 — Poly Haven HDRI, search filters, Cleveland / NASA 3D / Poly Pizza / OpenGameArt CC0 / Sketchfab CC-BY (tgz 35952 B)",
-      "v0.4.0 — resource categories, strict matching, pagination, Iconify UI icons (tgz 38930 B)"
+      "v0.4.0 — resource categories, strict matching, pagination, Iconify UI icons (tgz 38986 B)"
     ],
     "sourcesV011": [
       "polyhaven",
@@ -48,7 +48,7 @@
       "horrd",
       "googlefonts"
     ],
-    "npmPack": "7 files, 38.9 kB (38930 B), sha256 047236B6F913E8D12DB6CD58038452C5B90BBAA8F57C5416970F191773DF98B9",
+    "npmPack": "7 files, 39.0 kB (38986 B), sha256 E91810084C144454EA578D27D93CD596B9C799C1077214390DC0CE3D1B50A768",
     "smokeTest": "39/39 source tree",
     "installedTarballSmokeTest": "39/39",
     "catalogPr": "PR #22134 merged 2026-12-11; description update PR #27912 CI success",

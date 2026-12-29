@@ -2,7 +2,7 @@
 
 - 作者：`wanzaixiaoxin`
 - 仓库：<https://github.com/wanzaixiaoxin/dsh-art-resource-search>
-- 当前版本：`v0.4.0`（tag 已推送，Release：<https://github.com/wanzaixiaoxin/dsh-art-resource-search/releases/tag/v0.4.0>，附件 `dsh-art-resource-search-0.4.0.tgz`，38930 字节）
+- 当前版本：`v0.4.0`（tag 已推送，Release：<https://github.com/wanzaixiaoxin/dsh-art-resource-search/releases/tag/v0.4.0>，附件 `dsh-art-resource-search-0.4.0.tgz`，38986 字节）
 - 社区条目：`market-submission/wanzaixiaoxin__dsh-art-resource-search.yml`
 - 社区目录首次收录 PR：#22134（已合并，2026-12-11）
 - 本轮条目更新 PR：<https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27912>（CI `check` success，mergeable）
@@ -12,7 +12,7 @@
 | 项 | 状态 |
 | --- | --- |
 | 最新提交推送 `main` | ✅ 见 v0.4.0 tag |
-| tag `v0.4.0` + Release + tgz 附件 | ✅ 38930 字节，SHA-256 `047236B6F913E8D12DB6CD58038452C5B90BBAA8F57C5416970F191773DF98B9` |
+| tag `v0.4.0` + Release + tgz 附件 | ✅ 38986 字节，SHA-256 `E91810084C144454EA578D27D93CD596B9C799C1077214390DC0CE3D1B50A768` |
 | `npm pack` | ✅ 7 文件 / 38.9 kB |
 | `node --use-system-ca scripts/smoke.mjs` | ✅ 39/39（17 个引擎实跑 + 资源大类 + 严格匹配 + 相关度回归 + Host 代理） |
 | 安装副本复测（解包 tgz 后 `SMOKE_ROOT` 跑 smoke） | ✅ 39/39 |
